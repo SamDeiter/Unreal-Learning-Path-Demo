@@ -4,21 +4,27 @@
     <meta charset="utf-8" />
     <title>UE5 Learning Path Builder</title>
     <script>
-      // GitHub Pages SPA redirect:
-      // Converts /path → /?/path so index.html can handle client-side routing
-      const path = window.location.pathname
-        .replace("/Unreal-Learning-Path-Tagging-System", "")
-        .replace(/\/$/, "");
+      /**
+       * GitHub Pages SPA redirect:
+       * Converts /path → /?/path so index.html can handle client-side routing.
+       *
+       * This script dynamically detects the repository name (first path segment).
+       * If deploying to a custom domain (root), set repoName to an empty string.
+       */
+      const segments = window.location.pathname.split('/');
+      const repoName = segments[1];
+
+      // Construct the path by removing the repo name segment
+      const path = segments.slice(2).join('/');
       const query = window.location.search;
-      if (path) {
+
+      if (repoName) {
         window.location.replace(
-          "/Unreal-Learning-Path-Tagging-System/?" +
+          "/" + repoName + "/?" +
             (query ? query.slice(1) + "&" : "") +
-            "p=" +
+            "p=/" +
             encodeURIComponent(path)
         );
-      } else {
-        window.location.replace("/Unreal-Learning-Path-Tagging-System/" + query);
       }
     </script>
   </head>

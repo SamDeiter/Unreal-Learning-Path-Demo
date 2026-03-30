@@ -1,0 +1,18 @@
+{
+  "name": "unreal-learning-path-demo",
+  "version": "1.0.0",
+  "description": "AI-augmented UE5 learning path prototype",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "unreal-engine",
+    "ue5",
+    "ai",
+    "education",
+    "pedagogy"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}
